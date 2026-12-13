@@ -1,45 +1,88 @@
 
-const loginForm = document.getElementById("userLoginForm");
+document.addEventListener("DOMContentLoaded", function () {
 
-// Show / hide password
-const togglePassword = document.getElementById("togglePassword");
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar");
+    const navLinks = document.querySelectorAll(".nav-link");
 
-if (togglePassword) {
-    togglePassword.addEventListener("click", function () {
-        const passwordInput = document.getElementById("loginPassword");
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navbar.classList.toggle("open");
 
-        const isPassword = passwordInput.type === "password";
-
-        passwordInput.type = isPassword ? "text" : "password";
-        togglePassword.textContent = isPassword ? "Hide" : "Show";
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
-}
 
-// Citizen login
-if (loginForm) {
-    loginForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
-        const message = document.getElementById("loginMessage");
-
-        if (!email || !password) {
-            message.textContent = "Please enter your email and password.";
-            return;
-        }
-
-        message.textContent =
-            "Login form is valid. Spring Boot authentication will be connected next.";
+    // CLOSE MOBILE MENU AFTER CLICK
+    navLinks.forEach(link => {
+        link.addEventListener("click", function () {
+            navbar.classList.remove("open");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
     });
-}
 
-// Forgot password placeholder
-const forgotPassword = document.getElementById("forgotPassword");
+    // HEADER SHADOW ON SCROLL
+    const header = document.getElementById("header");
 
-if (forgotPassword) {
-    forgotPassword.addEventListener("click", function (event) {
-        event.preventDefault();
-        alert("Forgot password functionality will be implemented next.");
+    function updateHeader() {
+        header.classList.toggle("scrolled", window.scrollY > 20);
+    }
+
+    window.addEventListener("scroll", updateHeader);
+    updateHeader();
+
+    // ACTIVE NAVIGATION LINK
+    const sections = document.querySelectorAll("main section[id]");
+
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const currentId = entry.target.id;
+
+                navLinks.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === "#" + currentId
+                    );
+                });
+            }
+        });
+    }, {
+        threshold: 0.3
     });
-}
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+    // SCROLL REVEAL ANIMATION
+    const revealElements = document.querySelectorAll(
+        ".section-heading, .about-content, .about-image, " +
+        ".service-card, .process-step, .stat-item, .info-item"
+    );
+
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+    // AUTOMATIC COPYRIGHT YEAR
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+});

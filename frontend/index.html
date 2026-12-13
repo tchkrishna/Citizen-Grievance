@@ -4,222 +4,514 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Citizen Complaint and Smart City Grievance Management System">
-    <title>SmartGrievance | Citizen Portal</title>
+
+    <title>SmartCity | Citizen Grievance Portal</title>
+
+    <meta name="description"
+          content="Citizen Complaints and Smart City Grievance Management System">
 
     <link rel="stylesheet" href="css/style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
 </head>
+
 <body>
 
-    <header class="header">
-        <div class="container navbar">
-            <a href="#" class="logo">
-                <span class="logo-icon">S</span>
-                <span>Smart<span class="logo-highlight">Grievance</span></span>
-            </a>
-
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"
-                    aria-expanded="false">
-                ☰
-            </button>
-
-            <nav class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#how-it-works">How It Works</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="#get-started" class="btn btn-outline">Login</a>
-                <a href="#get-started" class="btn btn-primary">Register</a>
-            </div>
+<!-- TOP GOVERNMENT BAR -->
+<div class="topbar">
+    <div class="container topbar-content">
+        <p>Government Digital Citizen Services Portal</p>
+        <div>
+            <span>English</span>
+            <span class="top-divider">|</span>
+            <span>Accessible Services</span>
         </div>
-    </header>
+    </div>
+</div>
 
-    <main>
-        <section class="hero" id="home">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <span class="eyebrow">SMART CITY • BETTER TOMORROW</span>
+<!-- HEADER -->
+<header class="header" id="header">
+    <div class="container nav-container">
 
-                    <h1>
-                        Your Voice Can Make
-                        <span>a Better City.</span>
-                    </h1>
-
-                    <p>
-                        Report civic issues, track your complaints, and help
-                        your local administration build a cleaner, safer and
-                        smarter community.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#get-started" class="btn btn-primary btn-large">
-                            Report a Complaint <span>→</span>
-                        </a>
-                        <a href="#how-it-works" class="btn btn-light btn-large">
-                            Learn More
-                        </a>
-                    </div>
-
-                    <div class="hero-note">
-                        <span class="live-dot"></span>
-                        Making public services more accessible to everyone
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="visual-card">
-                        <div class="visual-top">
-                            <span class="visual-label">CITIZEN PORTAL</span>
-                            <span class="status-pill">● Online</span>
-                        </div>
-
-                        <div>
-                            <img src="assets/images/City.jpg" alt="Illustration of a citizen reporting a civic issue" width="440" height="200" >
-                        </div>
-                        <h3>A Better City Starts With You</h3>
-                        <p>One complaint. One solution. A better community.</p>
-
-                        <div class="visual-divider"></div>
-
-                        <div class="visual-bottom">
-                            <div>
-                                <strong>24/7</strong>
-                                <small>Portal Access</small>
-                            </div>
-                            <div>
-                                <strong>Easy</strong>
-                                <small>Complaint Tracking</small>
-                            </div>
-                            <div>
-                                <strong>Direct</strong>
-                                <small>Public Support</small>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="floating-card">
-                        <span>✓</span>
-                        <div>
-                            <strong>Your voice matters</strong>
-                            <small>Be part of the change</small>
-                        </div>
-                    </div>
-                </div>
+        <a href="#home" class="brand">
+            <div class="brand-logo">SC</div>
+            <div class="brand-text">
+                <h2>SMART<span>CITY</span></h2>
+                <p>Citizen Grievance Management System</p>
             </div>
-        </section>
+        </a>
 
-        <section class="features" id="services">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">OUR SERVICES</span>
-                    <h2>What Can You Do Here?</h2>
-                    <p>Simple digital services to help citizens report and resolve civic issues.</p>
-                </div>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
 
-                <div class="feature-grid">
-                    <article class="feature-card">
-                        <div class="feature-icon blue">📝</div>
-                        <h3>Submit Complaints</h3>
-                        <p>Report problems such as potholes, garbage, drainage and water supply.</p>
-                    </article>
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#process" class="nav-link">How It Works</a>
+            <a href="#contact" class="nav-link">Contact</a>
 
-                    <article class="feature-card">
-                        <div class="feature-icon green">🔎</div>
-                        <h3>Track Complaints</h3>
-                        <p>Follow your complaint status and see the progress of its resolution.</p>
-                    </article>
+            <a href="pages/login.html" class="login-btn">
+                Citizen Login
+            </a>
+        </nav>
 
-                    <article class="feature-card">
-                        <div class="feature-icon orange">🏢</div>
-                        <h3>Department Support</h3>
-                        <p>Complaints can be directed to the appropriate department for action.</p>
-                    </article>
+    </div>
+</header>
 
-                    <article class="feature-card">
-                        <div class="feature-icon purple">⭐</div>
-                        <h3>Share Feedback</h3>
-                        <p>Provide feedback about the service and complaint resolution process.</p>
-                    </article>
-                </div>
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-left">
+
+            <div class="hero-label">
+                <span class="live-dot"></span>
+                DIGITAL PUBLIC SERVICE PLATFORM
             </div>
-        </section>
 
-        <section class="about-section" id="about">
-            <div class="container about-content">
-                <div>
-                    <span class="eyebrow">ABOUT THE PROJECT</span>
-                    <h2>Technology for a Better Community</h2>
-                </div>
-                <p>
-                    SmartGrievance is a digital grievance management platform
-                    designed to connect citizens with local administration.
-                    It aims to make complaint reporting, assignment and tracking
-                    more transparent and organized.
-                </p>
-            </div>
-        </section>
+            <h1>
+                Your City.<br>
+                Your Voice.<br>
+                <span>Our Responsibility.</span>
+            </h1>
 
-        <section class="steps-section" id="how-it-works">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">SIMPLE PROCESS</span>
-                    <h2>How It Works</h2>
-                    <p>Three simple steps to report a civic issue.</p>
-                </div>
+            <p>
+                A smarter way to connect citizens with city authorities.
+                Report public issues, track complaints and contribute
+                towards building a cleaner, safer and better city.
+            </p>
 
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <span class="step-number">01</span>
-                        <h3>Register or Login</h3>
-                        <p>Create your citizen account to access the portal.</p>
-                    </div>
+            <div class="hero-buttons">
+                <a href="pages/register.html" class="primary-btn">
+                    Submit a Complaint <span>→</span>
+                </a>
 
-                    <div class="step-card">
-                        <span class="step-number">02</span>
-                        <h3>Submit a Complaint</h3>
-                        <p>Describe the issue, choose its category and provide details.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <span class="step-number">03</span>
-                        <h3>Track Resolution</h3>
-                        <p>Check updates as the responsible department handles the issue.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section" id="get-started">
-            <div class="container cta-content">
-                <span class="eyebrow">BE THE CHANGE</span>
-                <h2>Let's Build a Better City Together.</h2>
-                <p>Your participation can make a difference in your community.</p>
-                <a href="pages/register.html" class="btn btn-white btn-large">
-                    Create Account →
+                <a href="#about" class="secondary-btn">
+                    Discover More
                 </a>
             </div>
-        </section>
-    </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <a href="#" class="logo footer-logo">
-                <span class="logo-icon">S</span>
-                <span>Smart<span class="logo-highlight">Grievance</span></span>
+            <div class="hero-note">
+                <span>✓</span>
+                Transparent • Accessible • Accountable
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="portal-card">
+
+                <div class="portal-heading">
+                    <div>
+                        <small>CITIZEN SERVICES</small>
+                        <h3>Grievance Portal</h3>
+                    </div>
+                    <div class="portal-icon">🏛️</div>
+                </div>
+
+                <div class="portal-divider"></div>
+
+                <div class="portal-item">
+                    <div class="portal-item-icon blue">📝</div>
+                    <div>
+                        <h4>Register Complaint</h4>
+                        <p>Report a public issue online</p>
+                    </div>
+                    <span>→</span>
+                </div>
+
+                <div class="portal-item">
+                    <div class="portal-item-icon green">🔍</div>
+                    <div>
+                        <h4>Track Complaint</h4>
+                        <p>Check your complaint status</p>
+                    </div>
+                    <span>→</span>
+                </div>
+
+                <div class="portal-item">
+                    <div class="portal-item-icon orange">🔔</div>
+                    <div>
+                        <h4>Latest Updates</h4>
+                        <p>Stay informed about progress</p>
+                    </div>
+                    <span>→</span>
+                </div>
+
+                <div class="portal-footer">
+                    <span class="status-dot"></span>
+                    Digital citizen support portal
+                </div>
+
+            </div>
+
+            <div class="floating-note">
+                <span>✓</span>
+                Your Voice Matters
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="#services" class="scroll-indicator">
+        <span>SCROLL TO EXPLORE</span>
+        <b>↓</b>
+    </a>
+
+</section>
+
+<!-- QUICK INFORMATION -->
+<section class="quick-info">
+    <div class="container info-grid">
+
+        <div class="info-item">
+            <div class="info-icon">📝</div>
+            <div>
+                <h3>Easy Registration</h3>
+                <p>Submit complaints online</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">⚡</div>
+            <div>
+                <h3>Faster Processing</h3>
+                <p>Department-based assignment</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">🔎</div>
+            <div>
+                <h3>Live Tracking</h3>
+                <p>Monitor complaint progress</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">🤝</div>
+            <div>
+                <h3>Transparency</h3>
+                <p>Citizen-focused governance</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section about-section" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85"
+                alt="Modern city buildings">
+
+            <div class="image-caption">
+                <span>SMART CITY INITIATIVE</span>
+                <h3>Building Better Communities Together</h3>
+            </div>
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT OUR PROJECT</span>
+
+            <h2>
+                Technology for a Better
+                <span>Public Experience</span>
+            </h2>
+
+            <p>
+                Citizen Complaints and Smart City Grievance Management
+                System is a digital platform designed to simplify
+                communication between citizens and government departments.
+            </p>
+
+            <p>
+                Citizens can report civic problems, submit supporting
+                details, track complaint status and receive updates.
+                Administrators can manage complaints and assign them
+                to the appropriate departments.
+            </p>
+
+            <div class="about-points">
+                <div>✓ Simple online complaint submission</div>
+                <div>✓ Department-wise complaint management</div>
+                <div>✓ Transparent complaint tracking</div>
+                <div>✓ Better public service accountability</div>
+            </div>
+
+            <a href="#process" class="text-link">
+                Learn How It Works →
             </a>
-            <p>Citizen Complaint and Smart City Grievance Management System</p>
-            <p class="copyright">
-                © <span id="year"></span> SmartGrievance. All rights reserved.
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="section services-section" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR DIGITAL SERVICES</span>
+            <h2>Citizen Services & Solutions</h2>
+            <p>
+                One platform to report problems and improve public services.
             </p>
         </div>
-    </footer>
 
-    <script src="js/script.js"></script>
+        <div class="services-grid">
+
+            <article class="service-card">
+                <div class="service-icon blue-bg">📝</div>
+                <h3>Online Complaint</h3>
+                <p>
+                    Register complaints about roads, sanitation,
+                    water supply and other civic issues.
+                </p>
+                <a href="pages/register.html">Get Started →</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon green-bg">🔍</div>
+                <h3>Complaint Tracking</h3>
+                <p>
+                    Track submitted complaints and view
+                    their latest progress and status.
+                </p>
+                <a href="pages/login.html">Track Now →</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon orange-bg">🏢</div>
+                <h3>Department Services</h3>
+                <p>
+                    Route complaints to relevant municipal
+                    departments for appropriate action.
+                </p>
+                <a href="#process">Know More →</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon purple-bg">🔔</div>
+                <h3>Notifications</h3>
+                <p>
+                    Keep citizens informed with updates
+                    about complaint progress and resolution.
+                </p>
+                <a href="pages/login.html">View Updates →</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon red-bg">📊</div>
+                <h3>Reports & Analytics</h3>
+                <p>
+                    Generate complaint reports to help
+                    authorities monitor public issues.
+                </p>
+                <a href="pages/login.html">Explore More →</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon cyan-bg">🛡️</div>
+                <h3>Secure Citizen Portal</h3>
+                <p>
+                    Provide registered users with a
+                    dedicated space to manage their complaints.
+                </p>
+                <a href="pages/register.html">Register Now →</a>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATISTICS SECTION -->
+<section class="statistics-section">
+
+    <div class="container statistics-content">
+
+        <div>
+            <span class="section-tag light-tag">OUR SYSTEM AT A GLANCE</span>
+            <h2>Making Public Services More Accessible</h2>
+            <p>
+                A centralized platform for efficient complaint
+                handling and citizen engagement.
+            </p>
+        </div>
+
+        <div class="statistics-grid">
+
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Online Portal Access</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Digital Submission</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>One</h3>
+                <p>Centralized Platform</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="section process-section" id="process">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">SIMPLE & TRANSPARENT</span>
+            <h2>How Our System Works</h2>
+            <p>
+                Follow these simple steps to submit and track your complaint.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-icon">👤</div>
+                <h3>Create Account</h3>
+                <p>Register as a citizen and access the portal.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-icon">📨</div>
+                <h3>Submit Complaint</h3>
+                <p>Describe the issue and provide necessary details.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-icon">🏛️</div>
+                <h3>Department Action</h3>
+                <p>Authorities review and assign the complaint.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <div class="step-icon">✅</div>
+                <h3>Track Resolution</h3>
+                <p>View progress and receive resolution updates.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta-section" id="contact">
+
+    <div class="container cta-content">
+
+        <div>
+            <span class="section-tag light-tag">BE PART OF THE CHANGE</span>
+            <h2>Let's Build a Better City Together.</h2>
+            <p>
+                Your complaint can help make your community
+                cleaner, safer and more responsive.
+            </p>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="pages/register.html" class="primary-btn">
+                Register Now →
+            </a>
+
+            <a href="pages/login.html" class="cta-login">
+                Already Registered? Login
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+            <h2>SMART<span>CITY</span></h2>
+            <p>
+                Citizen Complaints and Smart City Grievance
+                Management System.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#process">How It Works</a>
+        </div>
+
+        <div>
+            <h3>Citizen Portal</h3>
+            <a href="pages/login.html">Login</a>
+            <a href="pages/register.html">Register</a>
+            <a href="#services">Our Services</a>
+        </div>
+
+        <div>
+            <h3>Project Information</h3>
+            <p>Digital Citizen Services</p>
+            <p>Smart City Development</p>
+            <p>Public Grievance Management</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © <span id="year"></span> SmartCity Citizen Grievance Portal.
+            All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+
+<script src="js/script.js"></script>
+
 </body>
 </html>
